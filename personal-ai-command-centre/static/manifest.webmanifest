@@ -1,0 +1,11 @@
+{
+  "name": "Personal AI Command Centre",
+  "short_name": "AI Centre",
+  "description": "Private local AI command centre",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b12",
+  "theme_color": "#090b12",
+  "orientation": "portrait",
+  "icons": []
+}
