@@ -1,3 +1,29 @@
+
+name: Build and publish dashboard release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Test
+        working-directory: personal-ai-command-centre
+        run: |
+          python -m py_compile server.py updater_worker.py
+          python -m unittest discover -s tests -v
+
       - name: Package
         run: |
           zip -r personal-ai-command-centre-${GITHUB_REF_NAME}.zip personal-ai-command-centre \
@@ -10,3 +36,10 @@
                "personal-ai-command-centre/.env.*" \
                ".git/*" ".github/*"
           sha256sum personal-ai-command-centre-${GITHUB_REF_NAME}.zip > SHA256SUMS.txt
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            personal-ai-command-centre-${{ github.ref_name }}.zip
+            SHA256SUMS.txt
