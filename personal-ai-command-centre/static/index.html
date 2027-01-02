@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090b12">
+<meta name="theme-color" content="#17140F">
 <meta name="description" content="Private personal AI command centre">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <title>Command Centre</title>
 </head>
 <body>
 <div id="login-screen" class="login-wrap">
   <div class="login-card">
-    <div class="brand-mark">◈</div>
-    <p class="eyebrow">PRIVATE LOCAL SYSTEM</p>
+    <img class="brand-mark" src="/icon.svg" alt="">
     <h1>Command Centre</h1>
     <p class="muted">Connect to your personal AI server.</p>
     <form id="login-form">
       <label for="password">Dashboard password</label>
       <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="8">
-      <button class="primary full" type="submit">Unlock command centre <span>↗</span></button>
+      <button class="primary full" type="submit">Unlock</button>
       <p id="login-error" class="error"></p>
     </form>
     <p class="tiny muted">Your password is checked locally by your laptop. It is not saved in this app.</p>
@@ -28,106 +28,100 @@
 
 <div id="app" class="app hidden">
   <aside class="sidebar">
-    <div class="brand"><div class="brand-mark small">◈</div><div><b>COMMAND</b><span>CENTRE / LOCAL</span></div></div>
-    <div class="server-pill"><i class="dot"></i><span>LOCAL SERVER</span><b id="server-label">CHECKING</b></div>
+    <div class="brand"><img class="brand-mark small" src="/icon.svg" alt=""><div><b>PACC</b><span>Your private AI</span></div></div>
+    <div class="server-pill"><i class="dot"></i><span>Laptop</span><b id="server-label">Checking</b></div>
     <nav id="side-nav">
-      <button class="nav-item active" data-page="overview"><span>⌂</span> Overview</button>
-      <button class="nav-item" data-page="chat"><span>◉</span> AI Studio</button>
-      <button class="nav-item" data-page="models"><span>▦</span> Models</button>
-      <button class="nav-item" data-page="monitor"><span>⌁</span> System Monitor</button>
-      <button class="nav-item" data-page="agents"><span>✳</span> Agent Lab</button>
-      <button class="nav-item" data-page="knowledge"><span>⌑</span> Knowledge Vault <em>SOON</em></button>
-      <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+      <button class="nav-item active" data-page="overview"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></span> Home</button>
+      <button class="nav-item" data-page="chat"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span> AI Studio</button>
+      <button class="nav-item" data-page="models"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span> Models</button>
+      <button class="nav-item" data-page="monitor"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h4l3-7 4 12 3-5h4"/></svg></span> System Monitor</button>
+      <button class="nav-item" data-page="agents"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.500 6.8l7 4M15.5 13.2l-7 4"/></svg></span> Agent Lab</button>
+      <button class="nav-item" data-page="knowledge"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/></svg></span> Knowledge Vault <em>Soon</em></button>
+      <button class="nav-item" data-page="settings"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span> Settings</button>
     </nav>
-    <div class="sidebar-bottom"><div class="connection"><span class="dot"></span><div><b>Private connection</b><small>Tailscale / encrypted tunnel</small></div></div><button id="logout" class="text-button">Lock command centre ↗</button></div>
+    <div class="sidebar-bottom"><div class="connection"><span class="dot"></span><div><b>Private connection</b><small>Tailscale / encrypted tunnel</small></div></div><button id="logout" class="text-button">Lock</button></div>
   </aside>
 
   <main class="main">
     <header class="topbar">
       <button id="menu-toggle" class="icon-button" aria-label="Open navigation">☰</button>
-      <div><p class="eyebrow" id="page-kicker">PERSONAL SYSTEM / OVERVIEW</p><h2 id="page-title">Overview</h2></div>
-      <div class="top-actions"><span class="live-label"><i class="dot"></i> PRIVATE</span><button class="icon-button" id="quick-settings" aria-label="Settings">⚙</button></div>
+      <div><p class="eyebrow" id="page-kicker">PERSONAL SYSTEM / OVERVIEW</p><h2 id="page-title">Home</h2></div>
+      <div class="top-actions"><span class="live-label"><i class="dot"></i> Private</span><button class="icon-button" id="quick-settings" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
     </header>
 
     <section class="page active" id="page-overview">
-      <div class="hero">
-        <div><p class="eyebrow">YOUR PERSONAL AI INFRASTRUCTURE</p><h1>Good to have<br><span>you back.</span></h1><p class="muted">Your models. Your machine. Your control.</p><button class="primary" data-go="chat">Open AI Studio <span>↗</span></button></div>
-        <div class="hero-orb"><div class="orb-core">AI</div><div class="orb-ring ring-a"></div><div class="orb-ring ring-b"></div><div class="orb-caption">LOCAL / QWEN NODE</div></div>
+      <div class="tuner">
+        <div class="tuner-read"><strong id="stat-ram">—</strong><span>laptop memory in use<small id="stat-ram-sub">Waiting for your laptop</small></span></div>
+        <div class="dial" role="img" aria-label="Laptop memory dial, 0 to 100 percent"><div class="ticks"></div><i id="ram-meter"></i></div>
+        <div class="dial-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
       </div>
-      <div class="section-heading"><div><p class="eyebrow">LIVE SNAPSHOT</p><h3>System overview</h3></div><button class="subtle-button" id="refresh-overview">↻ Refresh</button></div>
-      <div class="stat-grid">
-        <article class="stat-card"><div class="stat-top"><span>SERVER STATUS</span><span class="stat-icon">◈</span></div><strong id="stat-server">Checking</strong><small id="stat-uptime">Waiting for local server</small></article>
-        <article class="stat-card"><div class="stat-top"><span>MEMORY USAGE</span><span class="stat-icon">▤</span></div><strong id="stat-ram">—</strong><small id="stat-ram-sub">Laptop physical RAM</small><div class="meter"><i id="ram-meter"></i></div></article>
-        <article class="stat-card"><div class="stat-top"><span>AVAILABLE MODELS</span><span class="stat-icon">▦</span></div><strong id="stat-models">—</strong><small>Discovered from Bionic API</small></article>
-        <article class="stat-card"><div class="stat-top"><span>SESSION TOKENS</span><span class="stat-icon">⌁</span></div><strong id="stat-tokens">0</strong><small id="stat-requests">0 requests this session</small></article>
-      </div>
-      <div class="lower-grid">
-        <article class="panel"><div class="panel-head"><div><p class="eyebrow">QUICK ACCESS</p><h3>Launch a module</h3></div></div><div class="quick-grid"><button class="quick-tile" data-go="chat"><span>◉</span><b>AI Studio</b><small>Start a conversation</small></button><button class="quick-tile" data-go="models"><span>▦</span><b>Model manager</b><small>Inspect available models</small></button><button class="quick-tile" data-go="monitor"><span>⌁</span><b>System monitor</b><small>Check laptop memory</small></button><button class="quick-tile" data-go="settings"><span>✳</span><b>Appearance</b><small>Make it yours</small></button></div></article>
-        <article class="panel"><div class="panel-head"><div><p class="eyebrow">CONNECTION</p><h3>Local AI bridge</h3></div><span class="status-chip" id="bridge-chip">CHECKING</span></div><div class="endpoint"><small>DASHBOARD</small><code>Tailscale IP / USB fallback</code></div><div class="endpoint"><small>BIONIC API</small><code>127.0.0.1:1235/v1</code></div><p class="muted tiny">The laptop proxies requests to Bionic. Your phone never needs direct access to the model API.</p></article>
-      </div>
+      <h1 class="ask-title">What are we working on?</h1>
+      <form id="home-form" class="composer home-composer"><textarea id="home-prompt" rows="2" placeholder="Ask your local AI" required></textarea><button class="send-button" type="submit" aria-label="Send message">↑</button></form>
+      <div class="suggestions"><button data-prompt="Explain this topic to me in simple words: ">Explain a topic</button><button data-prompt="Quiz me with five questions on ">Quiz me</button><button data-prompt="Give me three creative campaign ideas for ">Campaign ideas</button></div>
+      <dl class="readings">
+        <div><dt>Server</dt><dd id="stat-server">Checking</dd><dd class="sub" id="stat-uptime">Waiting</dd></div>
+        <div><dt>Models</dt><dd id="stat-models">—</dd><dd class="sub">from Bionic</dd></div>
+        <div><dt>Tokens</dt><dd id="stat-tokens">0</dd><dd class="sub" id="stat-requests">0 requests</dd></div>
+      </dl>
+      <p class="bridge">Bridge to Bionic: <span id="bridge-chip">Checking</span></p>
+      <button class="subtle-button" id="refresh-overview">Refresh</button>
     </section>
 
     <section class="page" id="page-chat">
       <div class="chat-layout">
-        <div class="chat-toolbar panel">
-          <div><label for="chat-model">MODEL</label><select id="chat-model"><option>Loading models…</option></select></div>
-          <div><label for="max-tokens">MAX OUTPUT TOKENS</label><select id="max-tokens"><option value="512">512</option><option value="1024" selected>1024</option><option value="2048">2048</option><option value="4096">4096</option></select></div>
-          <div><label for="temperature">TEMPERATURE <b id="temp-value">0.7</b></label><input id="temperature" type="range" min="0" max="2" step="0.1" value="0.7"></div>
-          <button class="subtle-button" id="new-chat">＋ New chat</button><div class="conversation-heading">RECENT CONVERSATIONS</div><div id="conversation-list" class="conversation-list"><p class="muted tiny">Your saved chats will appear here.</p></div>
+        <div class="chat-toolbar panel" id="chat-drawer">
+          <div><label for="chat-model">Model</label><select id="chat-model"><option>Loading models…</option></select></div>
+          <div><label for="max-tokens">Reply length</label><select id="max-tokens"><option value="512">512</option><option value="1024" selected>1024</option><option value="2048">2048</option><option value="4096">4096</option></select></div>
+          <div><label for="temperature">Creativity <b id="temp-value">0.7</b></label><input id="temperature" type="range" min="0" max="2" step="0.1" value="0.7"></div>
+          <button class="subtle-button" id="new-chat">New chat</button><div class="conversation-heading">Recent chats</div><div id="conversation-list" class="conversation-list"><p class="muted tiny">Your saved chats will appear here.</p></div>
         </div>
         <div class="chat-panel panel">
-          <div class="chat-head"><div><p class="eyebrow">LOCAL INFERENCE / STREAMING</p><h3>AI Studio</h3></div><span class="status-chip">BIONIC / API</span></div>
-          <div id="messages" class="messages"><div class="welcome-message"><div class="welcome-icon">◈</div><h2>What are we<br><span>thinking about?</span></h2><p class="muted">Your prompt goes to Qwen on your laptop through your private local bridge.</p><div class="suggestions"><button data-prompt="Explain how local AI inference works, in simple terms.">Explain local AI</button><button data-prompt="Help me plan a useful AI automation workflow.">Plan an automation</button><button data-prompt="Give me three creative project ideas using my local model.">Explore ideas</button></div></div></div>
+          <div class="chat-head"><h3>AI Studio</h3><button class="subtle-button" id="drawer-toggle" type="button" aria-expanded="false" aria-controls="chat-drawer">Model and history</button></div>
+          <div id="messages" class="messages"><div class="welcome-message"><h2>Start a conversation</h2><p class="muted">Your message stays between this phone and your laptop.</p></div></div>
           <div id="chat-error" class="error chat-error"></div>
-          <form id="chat-form" class="composer"><textarea id="prompt" rows="1" placeholder="Message your local AI…" required></textarea><button class="send-button" type="submit" aria-label="Send message">↑</button><button class="subtle-button stop-button" type="button" id="stop-generation" disabled>Stop</button><div class="composer-foot"><span>LOCAL MODEL · PRIVATE SESSION</span><span id="chat-state">READY</span></div></form>
+          <form id="chat-form" class="composer"><textarea id="prompt" rows="1" placeholder="Message your local AI" required></textarea><button class="send-button" type="submit" aria-label="Send message">↑</button><button class="subtle-button stop-button" type="button" id="stop-generation" disabled>Stop</button><div class="composer-foot"><span>Runs on your laptop</span><span id="chat-state">Ready</span></div></form>
         </div>
       </div>
     </section>
 
     <section class="page" id="page-models">
-      <div class="section-heading"><div><p class="eyebrow">BIONIC / OPENAI-COMPATIBLE API</p><h3>Available models</h3></div><button class="subtle-button" id="refresh-models">↻ Refresh models</button></div>
+      <div class="section-heading"><div><h3>Available models</h3></div><button class="subtle-button" id="refresh-models">Refresh models</button></div>
       <div id="model-list" class="model-list"><div class="panel muted">Loading models from Bionic…</div></div>
-      <div class="notice"><b>Model controls</b><p>Version 0.2 discovers Bionic models and streams chat responses. Model loading and runtime management remain dependent on documented Bionic management endpoints.</p></div>
+      <div class="notice"><b>Model controls</b><p>PACC lists your Bionic models and streams their replies. Model loading and runtime management remain dependent on documented Bionic management endpoints.</p></div>
     </section>
 
     <section class="page" id="page-monitor">
-      <div class="section-heading"><div><p class="eyebrow">LAPTOP / HOST TELEMETRY</p><h3>System monitor</h3></div><button class="subtle-button" id="refresh-monitor">↻ Refresh</button></div>
-      <div class="stat-grid monitor-stats"><article class="stat-card"><div class="stat-top"><span>CPU UTILIZATION</span><span class="stat-icon">⌁</span></div><strong id="monitor-cpu">—</strong><small>Current host CPU usage (psutil optional)</small><div class="meter"><i id="monitor-cpu-meter"></i></div></article><article class="stat-card"><div class="stat-top"><span>PHYSICAL MEMORY</span><span class="stat-icon">▤</span></div><strong id="monitor-ram">—</strong><small id="monitor-ram-detail">Waiting for telemetry</small><div class="meter"><i id="monitor-ram-meter"></i></div></article><article class="stat-card"><div class="stat-top"><span>SERVER UPTIME</span><span class="stat-icon">◷</span></div><strong id="monitor-uptime">—</strong><small>Since dashboard launch</small></article><article class="stat-card"><div class="stat-top"><span>CHAT REQUESTS</span><span class="stat-icon">↗</span></div><strong id="monitor-requests">0</strong><small>Since this server session started</small></article><article class="stat-card"><div class="stat-top"><span>TOKENS PROCESSED</span><span class="stat-icon">⌁</span></div><strong id="monitor-tokens">0</strong><small>Reported by Bionic responses</small></article></div>
-      <div class="panel"><p class="eyebrow">TELEMETRY NOTES</p><h3>What is measured?</h3><p class="muted">RAM is read from Windows physical-memory statistics. CPU usage is available when the optional psutil package is installed. Request and token totals are counted by this dashboard process. GPU, NPU, temperatures, per-process model memory and inference speed are not yet measured.</p></div>
+      <div class="section-heading"><div><h3>System monitor</h3></div><button class="subtle-button" id="refresh-monitor">Refresh</button></div>
+      <div class="stat-grid monitor-stats"><article class="stat-card"><div class="stat-top"><span>Processor</span></div><strong id="monitor-cpu">—</strong><small>Current host CPU usage (psutil optional)</small><div class="meter"><i id="monitor-cpu-meter"></i></div></article><article class="stat-card"><div class="stat-top"><span>Memory</span></div><strong id="monitor-ram">—</strong><small id="monitor-ram-detail">Waiting for telemetry</small><div class="meter"><i id="monitor-ram-meter"></i></div></article><article class="stat-card"><div class="stat-top"><span>Uptime</span></div><strong id="monitor-uptime">—</strong><small>Since dashboard launch</small></article><article class="stat-card"><div class="stat-top"><span>Chat requests</span></div><strong id="monitor-requests">0</strong><small>Since this server session started</small></article><article class="stat-card"><div class="stat-top"><span>Tokens</span></div><strong id="monitor-tokens">0</strong><small>Reported by Bionic responses</small></article></div>
+      <div class="panel"><h3>What is measured?</h3><p class="muted">RAM is read from Windows physical-memory statistics. CPU usage is available when the optional psutil package is installed. Request and token totals are counted by this dashboard process. GPU, NPU, temperatures, per-process model memory and inference speed are not yet measured.</p></div>
     </section>
 
     <section class="page" id="page-agents">
-      <div class="section-heading"><div><p class="eyebrow">AUTOMATION / PERMISSION CONTROL</p><h3>Agent permission profiles</h3></div><span class="status-chip">ADVANCED POLICY CONFIG</span></div>
-      <div class="notice"><b>Safety boundary</b><p>Version 0.2 stores permission profiles and allowed-action scopes. It does not execute agent tools yet. No arbitrary shell, PowerShell, file deletion or network actions are exposed. Execution will be added only with explicit per-action safeguards.</p></div>
+      <div class="section-heading"><div><h3>Agent permission profiles</h3></div><span class="status-chip">Saved on your laptop</span></div>
+      <div class="notice"><b>Safety boundary</b><p>PACC stores permission profiles and allowed-action scopes. It does not execute agent tools yet. No arbitrary shell, PowerShell, file deletion or network actions are exposed. Execution will be added only with explicit per-action safeguards.</p></div>
       <div id="agent-list" class="agent-list"><div class="panel muted">Loading agent policies…</div></div>
     </section>
-    <section class="page" id="page-knowledge"><div class="coming panel"><div class="coming-symbol">⌑</div><p class="eyebrow">PRIVATE KNOWLEDGE</p><h2>Knowledge Vault</h2><p class="muted">A future document and RAG workspace for your local embedding model and personal knowledge bases.</p><span class="status-chip">PLANNED MODULE</span></div></section>
+    <section class="page" id="page-knowledge"><div class="coming panel"><h2>Knowledge Vault</h2><p class="muted">Soon you can upload notes here and ask questions about them.</p><span class="status-chip">Planned</span></div></section>
 
     <section class="page" id="page-settings">
-      <div class="section-heading"><div><p class="eyebrow">PERSONALIZE YOUR WORKSPACE</p><h3>Appearance & settings</h3></div></div>
+      <div class="section-heading"><div><h3>Appearance & settings</h3></div></div>
       <div class="settings-grid">
-        <article class="panel"><p class="eyebrow">THEME PRESETS</p><h3>Choose your atmosphere</h3><div class="theme-grid">
-          <button class="theme-choice" data-theme="obsidian"><i class="swatch obsidian"></i><b>Obsidian</b><small>Black / violet</small></button>
-          <button class="theme-choice" data-theme="cyber"><i class="swatch cyber"></i><b>Cyberpunk</b><small>Navy / cyan</small></button>
-          <button class="theme-choice" data-theme="light"><i class="swatch light"></i><b>Light</b><small>Clean / silver</small></button>
-          <button class="theme-choice" data-theme="tactical"><i class="swatch tactical"></i><b>Tactical</b><small>Graphite / green</small></button>
-          <button class="theme-choice" data-theme="ember"><i class="swatch ember"></i><b>Ember</b><small>Charcoal / orange</small></button>
-        </div></article>
-        <article class="panel"><p class="eyebrow">ADVANCED APPEARANCE</p><h3>Fine-tune the interface</h3>
-          <label class="setting-row"><span><b>Custom accent colour</b><small>Override the preset accent</small></span><input type="color" id="accent-color" value="#9b8cff"></label>
+        <article class="panel"><h3>Choose your atmosphere</h3><div class="theme-grid"><button class="theme-choice" data-theme="graphite"><i class="swatch graphite"></i><b>Graphite</b></button><button class="theme-choice" data-theme="paper"><i class="swatch paper"></i><b>Paper</b></button><button class="theme-choice" data-theme="moss"><i class="swatch moss"></i><b>Moss</b></button></div></article>
+        <article class="panel"><h3>Fine-tune the interface</h3>
+          <label class="setting-row"><span><b>Custom accent colour</b><small>Override the preset accent</small></span><input type="color" id="accent-color" value="#f0a63c"></label>
           <label class="setting-row"><span><b>Text scale</b><small>Adjust interface readability</small></span><select id="text-scale"><option value="0.92">Compact</option><option value="1" selected>Default</option><option value="1.08">Large</option><option value="1.16">Extra large</option></select></label>
           <label class="setting-row"><span><b>Compact layout</b><small>Reduce spacing and card padding</small></span><input type="checkbox" id="compact-toggle"></label>
           <label class="setting-row"><span><b>Reduce motion</b><small>Minimize interface animation</small></span><input type="checkbox" id="motion-toggle"></label>
           <button class="subtle-button" id="reset-theme">Reset appearance</button>
         </article>
-        <article class="panel"><p class="eyebrow">SOFTWARE / RELEASE CHANNEL</p><h3>One-click updates</h3><p class="muted">Connect a public GitHub repository once. Future versions can be checked, verified, backed up and installed without repeating setup.</p><label for="update-repo">GitHub repository (owner/repository)</label><input id="update-repo" type="text" placeholder="your-account/personal-ai-command-centre" autocomplete="off"><div class="button-row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="subtle-button" id="save-update-repo">Save update source</button><button class="subtle-button" id="check-updates">Check for updates</button><button class="primary" id="install-update" disabled>Install update</button></div><p id="update-status" class="muted tiny" aria-live="polite">Current build: 0.3.0 · Update source not configured yet.</p><p class="tiny muted">Updates are downloaded from GitHub Releases and SHA-256 verified. Chats, password, policies, local Bionic URL and appearance settings are kept separate from application files.</p></article>
-        <article class="panel"><p class="eyebrow">CONNECTION & PRIVACY</p><h3>Private by design</h3><div class="setting-row"><span><b>Dashboard address</b><small>Tailscale interface address</small></span><code>100.x.x.x:8765</code></div><div class="setting-row"><span><b>Bionic endpoint</b><small>Local laptop API</small></span><code>127.0.0.1:1235/v1</code></div><p class="muted tiny">For remote use, the launcher binds only to the laptop Tailscale IP. Install Tailscale on both devices and use the laptop 100.x address. Never expose this dashboard through router port forwarding.</p><button class="subtle-button" id="lock-now">Lock dashboard</button></article>
+        <article class="panel"><h3>One-click updates</h3><p class="muted">Connect a public GitHub repository once. Future versions can be checked, verified, backed up and installed without repeating setup.</p><label for="update-repo">GitHub repository (owner/repository)</label><input id="update-repo" type="text" placeholder="your-account/personal-ai-command-centre" autocomplete="off"><div class="button-row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="subtle-button" id="save-update-repo">Save update source</button><button class="subtle-button" id="check-updates">Check for updates</button><button class="primary" id="install-update" disabled>Install update</button></div><p id="update-status" class="muted tiny" aria-live="polite">Current build: 0.3.3 · Update source not configured yet.</p><p class="tiny muted">Updates are downloaded from GitHub Releases and SHA-256 verified. Chats, password, policies, local Bionic URL and appearance settings are kept separate from application files.</p></article>
+        <article class="panel"><h3>Private by design</h3><div class="setting-row"><span><b>Dashboard address</b><small>Tailscale interface address</small></span><code>100.x.x.x:8765</code></div><div class="setting-row"><span><b>Bionic endpoint</b><small>Local laptop API</small></span><code>127.0.0.1:1235/v1</code></div><p class="muted tiny">For remote use, the launcher binds only to the laptop Tailscale IP. Install Tailscale on both devices and use the laptop 100.x address. Never expose this dashboard through router port forwarding.</p><button class="subtle-button" id="lock-now">Lock dashboard</button></article>
       </div>
     </section>
 
-    <footer class="footer"><span>PERSONAL AI COMMAND CENTRE <b>·</b> BUILD 0.3.0</span><span>LOCAL FIRST / PRIVATE BY DEFAULT</span></footer>
+    <footer class="footer">Personal AI Command Centre, version 0.3.3</footer>
   </main>
-  <nav class="mobile-nav" id="mobile-nav"><button class="active" data-page="overview"><span>⌂</span><small>Home</small></button><button data-page="chat"><span>◉</span><small>Chat</small></button><button data-page="models"><span>▦</span><small>Models</small></button><button data-page="monitor"><span>⌁</span><small>Monitor</small></button><button data-page="settings"><span>⚙</span><small>Settings</small></button></nav>
+  <nav class="mobile-nav" id="mobile-nav"><button class="active" data-page="overview"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg></span><small>Home</small></button><button data-page="chat"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span><small>Chat</small></button><button data-page="models"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><small>Models</small></button><button data-page="monitor"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h4l3-7 4 12 3-5h4"/></svg></span><small>Monitor</small></button><button data-page="settings"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><small>Settings</small></button></nav>
 </div>
 <script src="/app.js"></script>
 </body>

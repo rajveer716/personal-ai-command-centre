@@ -18,6 +18,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Check that the tag matches the app version
+        run: grep -qx "APP_VERSION = \"${GITHUB_REF_NAME#v}\"" personal-ai-command-centre/server.py
+
       - name: Test
         working-directory: personal-ai-command-centre
         run: |

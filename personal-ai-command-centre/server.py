@@ -11,7 +11,7 @@ BASE = Path(__file__).resolve().parent
 STATIC = BASE / "static"
 DATA_DIR = BASE / "data"
 LOCAL_CONFIG_PATH = BASE / "local-config.json"
-APP_VERSION = "0.3.0"
+APP_VERSION = "0.3.3"
 DEFAULT_LOCAL_CONFIG = {"bionic_base_url": "http://127.0.0.1:1235/v1", "embedding_model": "text-embedding-nomic-embed-text-v1.5"}
 PREFERRED_MODEL_DEFAULT = "qwen3.5-9b-uncensored-hauhaucs-aggressive"
 
@@ -392,7 +392,7 @@ class Handler(BaseHTTPRequestHandler):
         return send_json(self,404,{"error":"Unknown API route"})
 
     def stream_chat(self,data):
-        messages=data.get("messages"); model=data.get("model"); cid=str(data.get("conversation_id", ""))
+        messages=data.get("messages"); model=data.get("model"); cid=str(data.get("conversation_id") or "")
         if not isinstance(messages,list) or not messages or not isinstance(model,str) or not model: return send_json(self,400,{"error":"A model and at least one message are required"})
         clean=[]
         for msg in messages[-60:]:

@@ -1,11 +1,11 @@
 {
   "name": "Personal AI Command Centre",
-  "short_name": "AI Centre",
+  "short_name": "PACC",
   "description": "Private local AI command centre",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090b12",
-  "theme_color": "#090b12",
+  "background_color": "#17140F",
+  "theme_color": "#17140F",
   "orientation": "portrait",
-  "icons": []
+  "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"}]
 }

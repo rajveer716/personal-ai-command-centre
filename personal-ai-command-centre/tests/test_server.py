@@ -51,7 +51,7 @@ class CommandCentreTests(unittest.TestCase):
     def test_model_discovery_preserves_bionic_proxy(self):
         data=json.loads(self.request("/api/models")); self.assertEqual(data["data"][0]["id"],"test-model")
     def test_streaming_chat_is_persisted(self):
-        req=Request(self.base+"/api/chat/completions",data=json.dumps({"model":"test-model","messages":[{"role":"user","content":"Say hello"}]}).encode(),headers={"Content-Type":"application/json"},method="POST")
+        req=Request(self.base+"/api/chat/completions",data=json.dumps({"model":"test-model","conversation_id":None,"messages":[{"role":"user","content":"Say hello"}]}).encode(),headers={"Content-Type":"application/json"},method="POST")
         response=self.opener.open(req).read().decode()
         self.assertIn('"delta": "Hello "',response); self.assertIn('"done": true',response)
         convs=json.loads(self.request("/api/conversations"))["conversations"]
